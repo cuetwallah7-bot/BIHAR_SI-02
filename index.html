@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bihar Daroga Mains 2026 · GS Hard</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #fef2f2, #f0fdf4, #eff6ff, #fef9c3);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a5f, #1e40af);
+      color: white;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #facc15;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #facc15;
+    }
+    :root {
+      --nta-primary: #1e3a8a;
+      --nta-accent: #2563eb;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .card-modern {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--nta-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      font-size: 1.8rem;
+      color: #facc15;
+    }
+    .logo h2 {
+      font-size: 1rem;
+      color: white;
+      font-weight: 700;
+    }
+    .badge-user {
+      background: #1e3a5f;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem;
+      background: #1e3a5f;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #facc15;
+      margin-left: 8px;
+    }
+    .moving-headline {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 30px;
+      margin: 8px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: moveHeadline 12s linear infinite;
+    }
+    @keyframes moveHeadline {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .welcome-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .welcome-hero i {
+      font-size: 4rem;
+      color: var(--nta-primary);
+      background: #dbeafe;
+      padding: 20px;
+      border-radius: 60px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.2); }
+      70% { box-shadow: 0 0 0 12px rgba(30, 58, 138, 0); }
+      100% { box-shadow: 0 0 0 0; }
+    }
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-weight: 500;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(30, 64, 175, 0.3);
+    }
+    .btn-block:active {
+      transform: scale(0.96);
+    }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .flex-btns button {
+      flex: 1;
+      margin-top: 0;
+    }
+    .question-panel {
+      padding: 20px;
+    }
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #fefce8, #fef9c3);
+      padding: 20px;
+      border-radius: 24px;
+      margin: 16px 0;
+      border-left: 6px solid #facc15;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+      white-space: pre-wrap;
+    }
+    .chapter-tag {
+      display: inline-block;
+      background: #1e40af;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .lang-btn-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lang-btn-sm {
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: none;
+      background: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lang-btn-sm.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .option-item {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-item:hover {
+      transform: scale(1.02);
+      border-color: #1e40af;
+    }
+    .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+      transform: scale(1.03);
+    }
+    .correct-opt {
+      background: #d1fae5 !important;
+      border: 2px solid #10b981 !important;
+      cursor: default;
+    }
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border: 2px solid #ef4444 !important;
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 800;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .primary-btn {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .timer-circle {
+      background: radial-gradient(circle at center, #111827, #000);
+      border: 2px solid #facc15;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+      padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pal-num:hover {
+      transform: scale(1.1);
+    }
+    .pal-answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .pal-marked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    .pal-visited {
+      background: #64748b;
+      color: white;
+    }
+    .pal-current {
+      border: 3px solid var(--nta-primary);
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+    .pal-wrong-review {
+      background: #ef4444 !important;
+      color: white !important;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .notice-banner {
+      background: #fef9c3;
+      border-left: 6px solid #facc15;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    #floatingNav {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+    #floatingNav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #1e3a8a;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #floatingNav button:active {
+      transform: scale(0.9);
+    }
+    .result-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    body.dark .lang-btn-sm {
+      background: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .lang-btn-sm.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+      .palette-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    @media (min-width: 769px) {
+      .container {
+        max-width: 800px;
+        padding: 24px;
+      }
+      .question-panel {
+        padding: 24px;
+      }
+      .q-text {
+        font-size: 1.2rem;
+      }
+      .option-item {
+        padding: 16px 24px;
+      }
+      .action-row button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">Loading...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-landmark"></i><h2>Bihar Daroga Mains 2026 <span class="version-tag"><i class="fas fa-star"></i> GS Hard</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="moving-headline">
+    ⚡ बिहार दरोगा मुख्य परीक्षा · 50 प्रश्न | +2 / -0.2 | 60 मिनट · सामान्य अध्ययन ⚡
+  </div>
+
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-shield-haltered"></i>
+      <h2 style="margin: 16px 0;">Bihar Daroga Mains 2026<br>Hard Level GS (Latest Pattern)</h2>
+      <p style="color:#475569;">⚡ 50 प्रश्न | +2 / -0.2 | 60 मिनट | History · Polity · Science · Bihar Special</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span>⚠️ BPSSC पैटर्न आधारित। Join <a href="https://t.me/MOCK_2026" target="_blank" style="color:#1e3a8a; font-weight:700;">@MOCK_2026</a> अपडेट के लिए।</span>
+      </div>
+      <div class="notice-banner" style="background:#fff7ed; border-left-color:#f97316;">
+        <i class="fas fa-star" style="color:#f97316;"></i>
+        <span>🚀 और मॉक टेस्ट के लिए विजिट करें: <a href="https://cuetwallah7-bot.github.io/TESTMASTER/" target="_blank" style="color:#c2410c; font-weight:700;">TESTMASTER</a></span>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Exam</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Exam</button>
+      </div>
+      <div style="margin-top: 16px; font-size: 0.8rem; color: #475569;">
+        <i class="fas fa-heart" style="color: #ef4444;"></i> Support us: 
+        <a href="#" id="supportUpiLink" style="font-weight: 700; color: #1e3a8a;">UPI: testmaster@nyes</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> परीक्षा निर्देश (Bihar Daroga GS Hard 2026)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> कुल 50 प्रश्न। सभी का प्रयास करें।</li>
+        <li><i class="fas fa-ban"></i> गलत उत्तर: -0.2, सही: +2 अंक।</li>
+        <li><i class="fas fa-lightbulb"></i> हर प्रश्न के लिए संकेत और व्याख्या।</li>
+        <li><i class="fas fa-stopwatch"></i> सख्त 60 मिनट का समय · ऑटो-सबमिट।</li>
+        <li><i class="fas fa-chart-simple"></i> रिपोर्ट, लीडरबोर्ड, उत्तर समीक्षा।</li>
+        <li><i class="fas fa-language"></i> Bilingual: हिंदी & English उपलब्ध।</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">मैं सहमत हूँ और शुरू करें</button>
+        <button id="backToWelcomeBtn" class="action-btn">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/50</span>
+      <div class="timer-circle" id="liveTimer">60:00</div>
+      <span style="background:#fef3c7; padding: 8px 16px; border-radius: 60px; font-weight:600;"><span id="attemptedCountBadge">0</span>/50</span>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-book"></i> <span id="sectionLabel">Section</span></span>
+        <div class="lang-btn-group">
+          <button id="langHiBtn" class="lang-btn-sm active-lang">हिंदी</button>
+          <button id="langEnBtn" class="lang-btn-sm">English</button>
+        </div>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;">⚡ Hard</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">Topic</div>
+        <div id="questionText" class="q-text">Loading question...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">📊 प्रश्न पैलेट और विश्लेषण</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> उत्तर दिया</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> चिह्नित</span>
+        <span><span class="legend-color" style="background:#64748b;"></span> देखा गया</span>
+        <span><span class="legend-color" style="background:#ef4444;"></span> गलत (समीक्षा)</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> प्रयास: <span id="attemptCount">0</span>/50 | अनुत्तरित: <span id="unansweredCount">50</span> | <span id="trendMsg">—</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> परीक्षा सबमिट करें</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> प्रगति सहेजें</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> फोकस मोड</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> अनुत्तरित</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> चिह्नित</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi_Tjxq411hh7vJf_9fYlfSYANNXKldMYCAjAv8iZuuW2UL4AQfyITLuLQt874usSL/exec';
+    const CURRENT_TEST_CODE = 'BIHAR_DAROGA_GS01';
+    const CURRENT_TEST_NAME = 'Bihar Daroga Mains 2026 GS';
+    const TOTAL_QS = 50;
+    const MAX_ATTEMPT = 50;
+    
+    const QUESTIONS = [
+      { cat:"History", text_en:"Which of the following statements regarding the 'Pala School of Art' is INCORRECT?", text_hi:"'पाल कला शैली' के संदर्भ में निम्नलिखित में से कौन सा कथन गलत है?", opts_en:["It was primarily a Buddhist school of art.","Bronze casting was a significant feature of this school.","Dhiman and Vitapala were the main architects.","It flourished under the patronage of the Sena Dynasty."], opts_hi:["यह मुख्य रूप से बौद्ध कला शैली थी।","कांस्य ढलाई इस शैली की एक महत्वपूर्ण विशेषता थी।","धीमन और विटपाल इसके मुख्य वास्तुकार थे।","यह सेन राजवंश के संरक्षण में फला-फूला।"], correct:3, correctAns:"It flourished under the patronage of the Sena Dynasty.", explanation_en:"The Pala school flourished under the Pala Dynasty (Gopala, Dharmapala), not the Senas.", explanation_hi:"पाल शैली पाल वंश (गोपाल, धर्मपाल) के तहत फली-फूली, सेन वंश के नहीं।", hint_en:"Think about the rulers who ruled Bihar/Bengal before the Senas.", hint_hi:"सेन वंश से पहले बिहार/बंगाल पर शासन करने वाले शासकों के बारे में सोचें।" },
+      { cat:"History", text_en:"During the 1857 Revolt in Bihar, who led the movement in Purnia?", text_hi:"1857 के विद्रोह के दौरान बिहार के पूर्णिया में आंदोलन का नेतृत्व किसने किया था?", opts_en:["Kunwar Singh","Nilamber and Pitamber","Local Sepoys and Zamindars","Peer Ali"], opts_hi:["कुंवर सिंह","नीलांबर और पीतांबर","स्थानीय सिपाहियों और जमींदारों ने","पीर अली"], correct:2, correctAns:"Local Sepoys and Zamindars", explanation_en:"While Kunwar Singh led Jagdishpur and Peer Ali led Patna, the Purnia region saw a localized uprising by sepoys from the 73rd Native Infantry.", explanation_hi:"जबकि कुंवर सिंह ने जगदीशपुर और पीर अली ने पटना का नेतृत्व किया, पूर्णिया क्षेत्र में 73वीं नेटिव इन्फैंट्री के सिपाहियों द्वारा स्थानीय विद्रोह हुआ।", hint_en:"Local sepoys of the 73rd Native Infantry", hint_hi:"73वीं नेटिव इन्फैंट्री के स्थानीय सिपाही" },
+      { cat:"History", text_en:"Arrange the following events of the French Revolution in chronological order: 1. Tennis Court Oath 2. Fall of Bastille 3. Reign of Terror 4. Execution of Louis XVI", text_hi:"फ्रांसीसी क्रांति की निम्नलिखित घटनाओं को कालानुक्रमिक क्रम में व्यवस्थित करें: 1. टेनिस कोर्ट की शपथ 2. बास्तील का पतन 3. आतंक का शासन 4. लुई XVI को फांसी", opts_en:["1-2-4-3","2-1-3-4","1-2-3-4","2-1-4-3"], opts_hi:["1-2-4-3","2-1-3-4","1-2-3-4","2-1-4-3"], correct:0, correctAns:"1-2-4-3", explanation_en:"Tennis Court Oath (June 1789) → Bastille (July 1789) → Execution (Jan 1793) → Reign of Terror (1793-94).", explanation_hi:"टेनिस कोर्ट शपथ (जून 1789) → बास्तील (जुलाई 1789) → फांसी (जनवरी 1793) → आतंक का शासन (1793-94)।", hint_en:"Sequence: Oath -> Fall -> Execution -> Terror", hint_hi:"क्रम: शपथ -> पतन -> फांसी -> आतंक" },
+      { cat:"Polity", text_en:"Under which Article can the Parliament form a new state by law and alter the areas, boundaries, or names of existing states?", text_hi:"संसद किस अनुच्छेद के तहत कानून द्वारा एक नया राज्य बना सकती है और मौजूदा राज्यों के क्षेत्रों, सीमाओं या नामों को बदल सकती है?", opts_en:["Article 2","Article 3","Article 4","Article 368"], opts_hi:["अनुच्छेद 2","अनुच्छेद 3","अनुच्छेद 4","अनुच्छेद 368"], correct:1, correctAns:"Article 3", explanation_en:"Article 3 deals with the formation of new states and alteration of areas/boundaries of existing states.", explanation_hi:"अनुच्छेद 3 नए राज्यों के गठन और मौजूदा राज्यों के क्षेत्रों/सीमाओं में बदलाव से संबंधित है।", hint_en:"Article 2 is for admitting new territories; Article 3 is for internal adjustments.", hint_hi:"अनुच्छेद 2 नए क्षेत्रों को शामिल करने के लिए; अनुच्छेद 3 आंतरिक समायोजन के लिए है।" },
+      { cat:"Polity", text_en:"The 'Doctrine of Pleasure' is embodied in which Article of the Indian Constitution?", text_hi:"'प्रसाद का सिद्धांत' भारतीय संविधान के किस अनुच्छेद में निहित है?", opts_en:["Article 310","Article 311","Article 312","Article 315"], opts_hi:["अनुच्छेद 310","अनुच्छेद 311","अनुच्छेद 312","अनुच्छेद 315"], correct:0, correctAns:"Article 310", explanation_en:"Article 310 states that civil servants hold office during the pleasure of the President/Governor.", explanation_hi:"अनुच्छेद 310 कहता है कि सिविल सेवक राष्ट्रपति/राज्यपाल के प्रसाद पर्यंत पद धारण करते हैं।", hint_en:"Civil servants hold office during the pleasure of the President.", hint_hi:"सिविल सेवक राष्ट्रपति के प्रसाद पर्यंत पद धारण करते हैं।" },
+      { cat:"Geography", text_en:"Which of the following Himalayan passes connects the Bhagirathi valley with Tibet?", text_hi:"निम्नलिखित में से कौन सा हिमालयी दर्रा भागीरथी घाटी को तिब्बत से जोड़ता है?", opts_en:["Jelep La","Shipki La","Thang La","Mana Pass"], opts_hi:["जेलेप ला","शिपकी ला","थांग ला","माना दर्रा"], correct:2, correctAns:"Thang La", explanation_en:"Thang La is located in Uttarakhand and connects the Bhagirathi valley to Tibet.", explanation_hi:"थांग ला उत्तराखंड में स्थित है और भागीरथी घाटी को तिब्बत से जोड़ता है।", hint_en:"Located in Uttarakhand", hint_hi:"उत्तराखंड में स्थित" },
+      { cat:"Geography", text_en:"In Bihar, the 'Someshwar Range' is located in which district?", text_hi:"बिहार में 'सोमेश्वर श्रेणी' किस जिले में स्थित है?", opts_en:["West Champaran","Rohtas","Kaimur","Gaya"], opts_hi:["पश्चिम चंपारण","रोहतास","कैमूर","गया"], correct:0, correctAns:"West Champaran", explanation_en:"It is part of the Shivalik range located in the West Champaran district.", explanation_hi:"यह शिवालिक श्रेणी का भाग है जो पश्चिम चंपारण जिले में स्थित है।", hint_en:"Part of the Shivalik range", hint_hi:"शिवालिक श्रेणी का भाग" },
+      { cat:"Science", text_en:"Which among the following is a 'Polar Molecule'?", text_hi:"निम्नलिखित में से कौन सा एक 'ध्रुवीय अणु' है?", opts_en:["CO₂","CCl₄","NH₃ (Ammonia)","CH₄"], opts_hi:["CO₂","CCl₄","NH₃ (अमोनिया)","CH₄"], correct:2, correctAns:"NH₃ (Ammonia)", explanation_en:"Ammonia (NH₃) has a pyramidal shape and a net dipole moment, making it polar.", explanation_hi:"अमोनिया (NH₃) की पिरामिडी आकृति और शुद्ध द्विध्रुव आघूर्ण इसे ध्रुवीय बनाता है।", hint_en:"Look for asymmetrical shapes.", hint_hi:"असममित आकृतियों की तलाश करें।" },
+      { cat:"Science", text_en:"The 'Bernoulli’s Principle' is a consequence of the law of conservation of:", text_hi:"बरनौली का सिद्धांत किसके संरक्षण के नियम का परिणाम है?", opts_en:["Mass","Momentum","Energy","Angular Momentum"], opts_hi:["द्रव्यमान","संवेग","ऊर्जा","कोणीय संवेग"], correct:2, correctAns:"Energy", explanation_en:"Bernoulli's equation is essentially a statement of the Law of Conservation of Energy for flowing fluids.", explanation_hi:"बरनौली का समीकरण मूलतः प्रवाही तरल पदार्थों के लिए ऊर्जा संरक्षण के नियम का कथन है।", hint_en:"Law of Conservation of Energy for flowing fluids.", hint_hi:"प्रवाही तरल पदार्थों के लिए ऊर्जा संरक्षण का नियम।" },
+      { cat:"Science", text_en:"Which hormone is known as the 'Anti-Diuretic Hormone' (ADH)?", text_hi:"किस हार्मोन को 'एंटी-ड्यूरेटिक हार्मोन' (ADH) के रूप में जाना जाता है?", opts_en:["Oxytocin","Vasopressin","Prolactin","Somatotropin"], opts_hi:["ऑक्सीटोसिन","वैसोप्रेसिन","प्रोलैक्टिन","सोमेटोट्रोपिन"], correct:1, correctAns:"Vasopressin", explanation_en:"Vasopressin regulates water reabsorption in kidneys.", explanation_hi:"वैसोप्रेसिन गुर्दे में जल पुनरवशोषण को नियंत्रित करता है।", hint_en:"Regulates water reabsorption in kidneys", hint_hi:"गुर्दे में जल पुनरवशोषण को नियंत्रित करता है" },
+      { cat:"Economy", text_en:"As per the Bihar Economic Survey 2024-25, which sector recorded the highest growth rate?", text_hi:"बिहार आर्थिक सर्वेक्षण 2024-25 के अनुसार, किस क्षेत्र में सबसे अधिक विकास दर दर्ज की गई?", opts_en:["Agriculture","Manufacturing","Tertiary/Service Sector","Mining"], opts_hi:["कृषि","विनिर्माण","तृतीयक/सेवा क्षेत्र","खनन"], correct:2, correctAns:"Tertiary/Service Sector", explanation_en:"The Tertiary sector consistently shows the highest growth in Bihar's economy.", explanation_hi:"तृतीयक क्षेत्र बिहार की अर्थव्यवस्था में लगातार सबसे अधिक विकास दिखाता है।", hint_en:"Consistently highest growth in Bihar", hint_hi:"बिहार में लगातार सबसे अधिक विकास" },
+      { cat:"Science", text_en:"When a moving bus stops suddenly, a passenger is jerked forward. This phenomenon is explained by:", text_hi:"जब एक चलती बस अचानक रुकती है, तो यात्री आगे की ओर झुक जाता है। इस घटना को किसके द्वारा समझाया गया है?", opts_en:["Newton’s Second Law","Law of Conservation of Momentum","Inertia of Motion","Inertia of Rest"], opts_hi:["न्यूटन का दूसरा नियम","संवेग संरक्षण का नियम","गति का जड़त्व","विराम का जड़त्व"], correct:2, correctAns:"Inertia of Motion", explanation_en:"Inertia of Motion is the tendency of a body to resist a change in its state of uniform motion.", explanation_hi:"गति का जड़त्व किसी पिंड की एकसमान गति की अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति है।", hint_en:"The body was already in motion and wants to stay in motion.", hint_hi:"पिंड पहले से गति में था और गति में ही रहना चाहता है।" },
+      { cat:"Science", text_en:"In a nuclear reactor, what is the primary function of the 'Control Rods' (made of Cadmium or Boron)?", text_hi:"परमाणु रिएक्टर में, 'नियंत्रण छड़ों' (कैडमियम या बोरॉन से बनी) का प्राथमिक कार्य क्या है?", opts_en:["To slow down the speed of neutrons","To absorb excess neutrons to control the chain reaction","To act as a coolant","To reflect the neutrons back to the core"], opts_hi:["न्यूट्रॉन की गति को धीमा करना","श्रृंखला अभिक्रिया को नियंत्रित करने के लिए अतिरिक्त न्यूट्रॉन को अवशोषित करना","शीतलक के रूप में कार्य करना","न्यूट्रॉन को कोर में वापस परावर्तित करना"], correct:1, correctAns:"To absorb excess neutrons to control the chain reaction", explanation_en:"Moderators (like heavy water) slow down neutrons, whereas Control Rods absorb them.", explanation_hi:"मंदक (जैसे भारी जल) न्यूट्रॉन को धीमा करते हैं, जबकि नियंत्रण छड़ें उन्हें अवशोषित करती हैं।", hint_en:"Moderators slow down, Control Rods absorb.", hint_hi:"मंदक धीमा करते हैं, नियंत्रण छड़ें अवशोषित करती हैं।" },
+      { cat:"Science", text_en:"Which of the following statements about 'Isotopes' is CORRECT?", text_hi:"'समस्थानिकों' (Isotopes) के बारे में निम्नलिखित में से कौन सा कथन सही है?", opts_en:["They have the same mass number but different atomic numbers.","They have the same atomic number but different mass numbers.","They have different chemical properties.","They have the same number of neutrons."], opts_hi:["उनका द्रव्यमान संख्या समान लेकिन परमाणु संख्या भिन्न होती है।","उनकी परमाणु संख्या समान लेकिन द्रव्यमान संख्या भिन्न होती है।","उनके रासायनिक गुण भिन्न होते हैं।","उनमें न्यूट्रॉन की संख्या समान होती है।"], correct:1, correctAns:"They have the same atomic number but different mass numbers.", explanation_en:"Isotopes have the same number of protons (atomic number) but different numbers of neutrons (mass number).", explanation_hi:"समस्थानिकों में प्रोटॉनों की संख्या (परमाणु संख्या) समान लेकिन न्यूट्रॉनों की संख्या (द्रव्यमान संख्या) भिन्न होती है।", hint_en:"Same atomic number, different mass number", hint_hi:"समान परमाणु संख्या, भिन्न द्रव्यमान संख्या" },
+      { cat:"Geography", text_en:"Which river is known as the 'Sorrow of Bihar' due to its frequent course changes and flooding?", text_hi:"किस नदी को उसके बार-बार मार्ग बदलने और बाढ़ के कारण 'बिहार का शोक' कहा जाता है?", opts_en:["Gandak","Son","Kosi","Bagmati"], opts_hi:["गंडक","सोन","कोसी","बागमती"], correct:2, correctAns:"Kosi", explanation_en:"The Kosi river is notorious for shifting its channel, often moving miles away from its previous path over decades.", explanation_hi:"कोसी नदी अपना मार्ग बदलने के लिए कुख्यात है, जो अक्सर दशकों में अपने पिछले रास्ते से मीलों दूर चली जाती है।", hint_en:"This river enters Bihar from Nepal through Supaul.", hint_hi:"यह नदी नेपाल से सुपौल के रास्ते बिहार में प्रवेश करती है।" },
+      { cat:"Geography", text_en:"The 'Kaimur Plateau' is a continuation of which mountain range?", text_hi:"'कैमूर का पठार' किस पर्वत श्रेणी का विस्तार है?", opts_en:["Aravalli","Vindhyan","Satpura","Rajmahal Hills"], opts_hi:["अरावली","विंध्यन","सतपुड़ा","राजमहल की पहाड़ियाँ"], correct:1, correctAns:"Vindhyan", explanation_en:"The Kaimur range is the eastern portion of the Vindhya Range.", explanation_hi:"कैमूर श्रेणी विंध्य श्रेणी का पूर्वी भाग है।", hint_en:"Eastern portion of the Vindhya Range", hint_hi:"विंध्य श्रेणी का पूर्वी भाग" },
+      { cat:"Geography", text_en:"Match the following Thermal Power Plants of Bihar with their locations: 1. Barauni 2. Kanti 3. Nabinagar", text_hi:"बिहार के निम्नलिखित ताप विद्युत संयंत्रों को उनके स्थानों के साथ सुमेलित करें: 1. बरौनी 2. कांटी 3. नवीनगर", opts_en:["1-Begusarai, 2-Muzaffarpur, 3-Aurangabad","1-Muzaffarpur, 2-Begusarai, 3-Aurangabad","1-Aurangabad, 2-Muzaffarpur, 3-Begusarai","1-Begusarai, 2-Aurangabad, 3-Muzaffarpur"], opts_hi:["1-बेगूसराय, 2-मुजफ्फरपुर, 3-औरंगाबाद","1-मुजफ्फरपुर, 2-बेगूसराय, 3-औरंगाबाद","1-औरंगाबाद, 2-मुजफ्फरपुर, 3-बेगूसराय","1-बेगूसराय, 2-औरंगाबाद, 3-मुजफ्फरपुर"], correct:0, correctAns:"1-Begusarai, 2-Muzaffarpur, 3-Aurangabad", explanation_en:"Barauni is in Begusarai, Kanti is in Muzaffarpur, and Nabinagar is in Aurangabad.", explanation_hi:"बरौनी बेगूसराय में, कांटी मुजफ्फरपुर में, और नवीनगर औरंगाबाद में है।", hint_en:"Barauni-Begusarai, Kanti-Muzaffarpur, Nabinagar-Aurangabad", hint_hi:"बरौनी-बेगूसराय, कांटी-मुजफ्फरपुर, नवीनगर-औरंगाबाद" },
+      { cat:"Polity", text_en:"Which Constitutional Amendment Act is known as the 'Mini Constitution'?", text_hi:"किस संविधान संशोधन अधिनियम को 'लघु संविधान' के रूप में जाना जाता है?", opts_en:["44th Amendment","42nd Amendment","73rd Amendment","24th Amendment"], opts_hi:["44वाँ संशोधन","42वाँ संशोधन","73वाँ संशोधन","24वाँ संशोधन"], correct:1, correctAns:"42nd Amendment", explanation_en:"The 42nd Amendment (1976) brought massive changes, including adding 'Socialist', 'Secular', and 'Integrity' to the Preamble.", explanation_hi:"42वें संशोधन (1976) ने प्रस्तावना में 'समाजवादी', 'धर्मनिरपेक्ष' और 'अखंडता' जोड़ने सहित व्यापक बदलाव किए।", hint_en:"Added 'Socialist', 'Secular', 'Integrity' to Preamble", hint_hi:"प्रस्तावना में 'समाजवादी', 'धर्मनिरपेक्ष', 'अखंडता' जोड़ा" },
+      { cat:"Polity", text_en:"Who has the power to decide whether a Bill is a 'Money Bill' or not?", text_hi:"यह निर्णय लेने की शक्ति किसके पास है कि कोई विधेयक 'धन विधेयक' है या नहीं?", opts_en:["President","Prime Minister","Speaker of the Lok Sabha","Finance Minister"], opts_hi:["राष्ट्रपति","प्रधानमंत्री","लोकसभा अध्यक्ष","वित्त मंत्री"], correct:2, correctAns:"Speaker of the Lok Sabha", explanation_en:"Under Article 110, the decision of the Speaker is final and cannot be challenged in court.", explanation_hi:"अनुच्छेद 110 के तहत, अध्यक्ष का निर्णय अंतिम होता है और इसे न्यायालय में चुनौती नहीं दी जा सकती।", hint_en:"Under Article 110, the decision is final.", hint_hi:"अनुच्छेद 110 के तहत निर्णय अंतिम होता है।" },
+      { cat:"Economy", text_en:"According to the Bihar Economic Survey 2025-26, what is the estimated GSDP growth rate of Bihar for the year 2024-25 (at constant prices)?", text_hi:"बिहार आर्थिक सर्वेक्षण 2025-26 के अनुसार, वर्ष 2024-25 के लिए बिहार की अनुमानित GSDP विकास दर (स्थिर मूल्यों पर) क्या है?", opts_en:["10.5%","8.6%","15.5%","6.5%"], opts_hi:["10.5%","8.6%","15.5%","6.5%"], correct:1, correctAns:"8.6%", explanation_en:"Bihar's economy grew at 8.6% at constant prices, outperforming the national average.", explanation_hi:"बिहार की अर्थव्यवस्था स्थिर मूल्यों पर 8.6% की दर से बढ़ी, जो राष्ट्रीय औसत से बेहतर है।", hint_en:"Outperforming the national average", hint_hi:"राष्ट्रीय औसत से बेहतर प्रदर्शन" },
+      { cat:"Current Affairs", text_en:"In November 2025, Shri Nitish Kumar took oath as the Chief Minister of Bihar for the ____ time.", text_hi:"नवंबर 2025 में, श्री नीतीश कुमार ने ____ वीं बार बिहार के मुख्यमंत्री के रूप में शपथ ली।", opts_en:["9th","10th","11th","8th"], opts_hi:["9वीं","10वीं","11वीं","8वीं"], correct:1, correctAns:"10th", explanation_en:"After the 2025 Assembly elections, Nitish Kumar continued his tenure, marking his 10th time taking the oath.", explanation_hi:"2025 विधानसभा चुनावों के बाद, नीतीश कुमार ने अपना कार्यकाल जारी रखा, जो उनका 10वीं बार शपथ ग्रहण था।", hint_en:"2025 marked his 10th oath", hint_hi:"2025 में उन्होंने 10वीं बार शपथ ली" },
+      { cat:"Economy", text_en:"Which district of Bihar has the highest per capita income as per recent economic reports?", text_hi:"हालिया आर्थिक रिपोर्टों के अनुसार बिहार के किस जिले में प्रति व्यक्ति आय सबसे अधिक है?", opts_en:["Begusarai","Munger","Patna","Bhagalpur"], opts_hi:["बरौनी","मुंगेर","पटना","भागलपुर"], correct:2, correctAns:"Patna", explanation_en:"Patna remains the district with the highest per capita income, followed by Begusarai and Munger.", explanation_hi:"पटना सबसे अधिक प्रति व्यक्ति आय वाला जिला बना हुआ है, उसके बाद बेगूसराय और मुंगेर हैं।", hint_en:"Capital district", hint_hi:"राजधानी जिला" },
+      { cat:"History", text_en:"Who was the President of the Gaya Session of the Indian National Congress in 1922?", text_hi:"1922 में भारतीय राष्ट्रीय कांग्रेस के गया अधिवेशन के अध्यक्ष कौन थे?", opts_en:["Maulana Abul Kalam Azad","Chittaranjan Das","Rajendra Prasad","Motilal Nehru"], opts_hi:["मौलाना अबुल कलाम आज़ाद","चित्तरंजन दास","राजेंद्र प्रसाद","मोतीलाल नेहरू"], correct:1, correctAns:"Chittaranjan Das", explanation_en:"C.R. Das presided over the Gaya session, which eventually led to the formation of the Swaraj Party.", explanation_hi:"सी.आर. दास ने गया अधिवेशन की अध्यक्षता की, जिसके कारण अंततः स्वराज पार्टी का गठन हुआ।", hint_en:"Led to the formation of the Swaraj Party", hint_hi:"स्वराज पार्टी के गठन का कारण बना" },
+      { cat:"History", text_en:"The 'Sadaqat Ashram' in Patna was established by whom during the Non-Cooperation Movement?", text_hi:"असहयोग आंदोलन के दौरान पटना में 'सदाकत आश्रम' की स्थापना किसने की थी?", opts_en:["Dr. Rajendra Prasad","Mazharul Haque","Jai Prakash Narayan","Sachchidanand Sinha"], opts_hi:["डॉ. राजेंद्र प्रसाद","मजहरुल हक","जय प्रकाश नारायण","सच्चिदानंद सिन्हा"], correct:1, correctAns:"Mazharul Haque", explanation_en:"Mazharul Haque established the ashram on land donated by his friend Khairu Mian.", explanation_hi:"मजहरुल हक ने अपने मित्र खैरू मियां द्वारा दान की गई भूमि पर आश्रम की स्थापना की।", hint_en:"Friend Khairu Mian donated land", hint_hi:"मित्र खैरू मियां ने भूमि दान की" },
+      { cat:"Environment", text_en:"Which of the following is an example of 'Ex-situ conservation'?", text_hi:"निम्नलिखित में से कौन सा 'एक्स-सिटू संरक्षण' (Ex-situ conservation) का एक उदाहरण है?", opts_en:["National Park","Biosphere Reserve","Seed Bank","Wildlife Sanctuary"], opts_hi:["राष्ट्रीय उद्यान","बायोस्फीयर रिजर्व","बीज बैंक","वन्यजीव अभयारण्य"], correct:2, correctAns:"Seed Bank", explanation_en:"National Parks and Sanctuaries are In-situ. Seed Banks, Zoos, and Botanical Gardens are Ex-situ.", explanation_hi:"राष्ट्रीय उद्यान और अभयारण्य इन-सीटू हैं। बीज बैंक, चिड़ियाघर और वनस्पति उद्यान एक्स-सीटू हैं।", hint_en:"Protecting a species outside its natural habitat", hint_hi:"प्राकृतिक आवास के बाहर प्रजातियों का संरक्षण" },
+      { cat:"Environment", text_en:"The 'Minamata Convention' is an international treaty designed to protect human health and the environment from the adverse effects of:", text_hi:"'मिनमाता कन्वेंशन' एक अंतरराष्ट्रीय संधि है जिसे मानव स्वास्थ्य और पर्यावरण को किसके प्रतिकूल प्रभावों से बचाने के लिए बनाया गया है?", opts_en:["Lead","Mercury","Cadmium","Arsenic"], opts_hi:["सीसा","पारा","कैडमियम","आर्सेनिक"], correct:1, correctAns:"Mercury", explanation_en:"This convention (signed in 2013) specifically targets the toxic effects of Mercury.", explanation_hi:"यह सम्मेलन (2013 में हस्ताक्षरित) विशेष रूप से पारे के विषाक्त प्रभावों को लक्षित करता है।", hint_en:"Signed in 2013, targets toxic effects", hint_hi:"2013 में हस्ताक्षरित, विषाक्त प्रभावों को लक्षित करता है" },
+      { cat:"Economy", text_en:"In the Bihar Budget 2025-26, what is the targeted 'Fiscal Deficit' as a percentage of GSDP?", text_hi:"बिहार बजट 2025-26 में, GSDP के प्रतिशत के रूप में लक्षित 'राजकोषीय घाटा' क्या है?", opts_en:["2.98%","3.5%","4.1%","2.5%"], opts_hi:["2.98%","3.5%","4.1%","2.5%"], correct:0, correctAns:"2.98%", explanation_en:"The Bihar government has targeted a fiscal deficit of 2.98% (rounded to 3%) for 2025-26.", explanation_hi:"बिहार सरकार ने 2025-26 के लिए 2.98% (लगभग 3%) का राजकोषीय घाटा लक्षित किया है।", hint_en:"Staying within FRBM Act limits", hint_hi:"FRBM अधिनियम की सीमाओं के भीतर" },
+      { cat:"Economy", text_en:"Which department received the highest allocation in the Bihar Budget 2025-26?", text_hi:"बिहार बजट 2025-26 में किस विभाग को सबसे अधिक आवंटन प्राप्त हुआ?", opts_en:["Health Department","Education Department","Rural Development","Road Construction"], opts_hi:["स्वास्थ्य विभाग","शिक्षा विभाग","ग्रामीण विकास","सड़क निर्माण"], correct:1, correctAns:"Education Department", explanation_en:"Education remains the top priority with approximately 19.44% of the scheme outlay.", explanation_hi:"शिक्षा लगभग 19.44% योजना परिव्यय के साथ सर्वोच्च प्राथमिकता बनी हुई है।", hint_en:"19.44% of scheme outlay", hint_hi:"योजना परिव्यय का 19.44%" },
+      { cat:"Science", text_en:"What is the 'Critical Angle' for a ray of light passing from glass to air if the refractive index of glass is 1.5?", text_hi:"यदि कांच का अपवर्तनांक 1.5 है, तो कांच से हवा में जाने वाली प्रकाश की किरण के लिए 'क्रांतिक कोण' क्या होगा?", opts_en:["sin⁻¹(2/3)","sin⁻¹(3/2)","45°","90°"], opts_hi:["sin⁻¹(2/3)","sin⁻¹(3/2)","45°","90°"], correct:0, correctAns:"sin⁻¹(2/3)", explanation_en:"Critical angle θc = sin⁻¹(1/μ) = sin⁻¹(1/1.5) = sin⁻¹(2/3).", explanation_hi:"क्रांतिक कोण θc = sin⁻¹(1/μ) = sin⁻¹(1/1.5) = sin⁻¹(2/3).", hint_en:"Formula: sin θc = 1/μ", hint_hi:"सूत्र: sin θc = 1/μ" },
+      { cat:"Science", text_en:"Which of the following is used in the manufacturing of 'Safety Matches'?", text_hi:"निम्नलिखित में से किसका उपयोग 'सुरक्षा माचिस' के निर्माण में किया जाता है?", opts_en:["White Phosphorus","Red Phosphorus","Black Phosphorus","Scarlet Phosphorus"], opts_hi:["सफेद फास्फोरस","लाल फास्फोरस","काला फास्फोरस","स्कार्लेट फास्फोरस"], correct:1, correctAns:"Red Phosphorus", explanation_en:"Red Phosphorus is used because it is less reactive and safer than White Phosphorus.", explanation_hi:"लाल फास्फोरस का उपयोग किया जाता है क्योंकि यह सफेद फास्फोरस की तुलना में कम अभिक्रियाशील और सुरक्षित है।", hint_en:"Less reactive and safer than White Phosphorus", hint_hi:"सफेद फास्फोरस से कम अभिक्रियाशील और सुरक्षित" },
+      { cat:"Science", text_en:"The 'Zeolite' process is used for which of the following?", text_hi:"'जियोलाइट' प्रक्रिया का उपयोग निम्नलिखित में से किसके लिए किया जाता है?", opts_en:["Softening of hard water","Removal of acidity from soil","Extraction of Gold","Purification of LPG"], opts_hi:["कठोर जल को मृदु बनाना","मिट्टी से अम्लता हटाना","सोने का निष्कर्षण","एलपीजी का शुद्धिकरण"], correct:0, correctAns:"Softening of hard water", explanation_en:"Zeolites are used as ion-exchangers to remove Ca²⁺ and Mg²⁺ ions from hard water.", explanation_hi:"जियोलाइट का उपयोग कठोर जल से Ca²⁺ और Mg²⁺ आयनों को हटाने के लिए आयन-विनिमयक के रूप में किया जाता है।", hint_en:"Ion-exchangers to remove Ca²⁺ and Mg²⁺", hint_hi:"Ca²⁺ और Mg²⁺ को हटाने के लिए आयन-विनिमयक" },
+      { cat:"International", text_en:"Which country recently (2025-26) became the permanent member of the 'Shanghai Cooperation Organization' (SCO)?", text_hi:"कौन सा देश हाल ही में (2025-26) 'शंघाई सहयोग संगठन' (SCO) का स्थायी सदस्य बना?", opts_en:["Iran","Belarus","Mongolia","Saudi Arabia"], opts_hi:["ईरान","बेलारूस","मंगोलिया","सऊदी अरब"], correct:1, correctAns:"Belarus", explanation_en:"Following Iran, Belarus joined as the 10th permanent member of the SCO.", explanation_hi:"ईरान के बाद, बेलारूस SCO के 10वें स्थायी सदस्य के रूप में शामिल हुआ।", hint_en:"10th permanent member after Iran", hint_hi:"ईरान के बाद 10वाँ स्थायी सदस्य" },
+      { cat:"International", text_en:"The 'Milan 2026' naval exercise is hosted by which country?", text_hi:"'मिलन 2026' नौसैनिक अभ्यास की मेजबानी किस देश द्वारा की गई है?", opts_en:["USA","India","Japan","Australia"], opts_hi:["USA","भारत","जापान","ऑस्ट्रेलिया"], correct:1, correctAns:"India", explanation_en:"India hosts the biennial multilateral naval exercise 'Milan' in Visakhapatnam.", explanation_hi:"भारत विशाखापट्टनम में द्विवार्षिक बहुपक्षीय नौसैनिक अभ्यास 'मिलन' की मेजबानी करता है।", hint_en:"Hosted in Visakhapatnam", hint_hi:"विशाखापट्टनम में आयोजित" },
+      { cat:"History", text_en:"Who among the following founded the 'Vikramshila University' in Bihar?", text_hi:"बिहार में 'विक्रमशिला विश्वविद्यालय' की स्थापना निम्नलिखित में से किसने की थी?", opts_en:["Gopala","Dharmapala","Devapala","Mahipala"], opts_hi:["गोपाल","धर्मपाल","देवपाल","महिपाल"], correct:1, correctAns:"Dharmapala", explanation_en:"Dharmapala founded it in Bhagalpur; it became a famous center for Vajrayana Buddhism.", explanation_hi:"धर्मपाल ने भागलपुर में इसकी स्थापना की; यह वज्रयान बौद्ध धर्म का प्रसिद्ध केंद्र बन गया।", hint_en:"Founded in Bhagalpur, center for Vajrayana Buddhism", hint_hi:"भागलपुर में स्थापित, वज्रयान बौद्ध धर्म का केंद्र" },
+      { cat:"History", text_en:"The 'Lucknow Pact' (1916) was signed between the Indian National Congress and the Muslim League. Who was the President of the INC during this session?", text_hi:"लखनऊ समझौता (1916) भारतीय राष्ट्रीय कांग्रेस और मुस्लिम लीग के बीच हस्ताक्षरित किया गया था। इस अधिवेशन के दौरान कांग्रेस के अध्यक्ष कौन थे?", opts_en:["Bal Gangadhar Tilak","Ambica Charan Mazumdar","Annie Besant","Rash Behari Ghosh"], opts_hi:["बाल गंगाधर तिलक","अंबिका चरण मजूमदार","एनी बेसेंट","रास बिहारी घोष"], correct:1, correctAns:"Ambica Charan Mazumdar", explanation_en:"A.C. Mazumdar presided over the session where the Congress and League reunited.", explanation_hi:"ए.सी. मजूमदार ने उस अधिवेशन की अध्यक्षता की जहां कांग्रेस और लीग फिर से एकजुट हुए।", hint_en:"Congress and League reunited in this session", hint_hi:"इस अधिवेशन में कांग्रेस और लीग फिर से एकजुट हुए" },
+      { cat:"Polity", text_en:"The 'Eighth Schedule' of the Indian Constitution currently contains how many languages?", text_hi:"भारतीय संविधान की 'आठवीं अनुसूची' में वर्तमान में कितनी भाषाएं हैं?", opts_en:["18","22","24","20"], opts_hi:["18","22","24","20"], correct:1, correctAns:"22", explanation_en:"Originally 14, after various amendments, there are now 22 official languages.", explanation_hi:"मूलतः 14, विभिन्न संशोधनों के बाद, अब 22 आधिकारिक भाषाएं हैं।", hint_en:"Originally 14, now 22", hint_hi:"मूलतः 14, अब 22" },
+      { cat:"Polity", text_en:"Which Article of the Constitution empowers the President to appoint a Commission to investigate the conditions of Backward Classes?", text_hi:"संविधान का कौन सा अनुच्छेद राष्ट्रपति को पिछड़े वर्गों की स्थिति की जांच के लिए एक आयोग नियुक्त करने का अधिकार देता है?", opts_en:["Article 340","Article 341","Article 342","Article 338"], opts_hi:["अनुच्छेद 340","अनुच्छेद 341","अनुच्छेद 342","अनुच्छेद 338"], correct:0, correctAns:"Article 340", explanation_en:"Article 340 deals with the appointment of a commission for OBCs (like Kaka Kalelkar or Mandal Commission).", explanation_hi:"अनुच्छेद 340 ओबीसी के लिए आयोग (जैसे काका कालेलकर या मंडल आयोग) की नियुक्ति से संबंधित है।", hint_en:"OBC commission (Mandal Commission)", hint_hi:"ओबीसी आयोग (मंडल आयोग)" },
+      { cat:"Science", text_en:"Which part of the human brain is primarily responsible for 'Homeostasis'?", text_hi:"मानव मस्तिष्क का कौन सा भाग मुख्य रूप से 'होमोस्टैसिस' के लिए जिम्मेदार है?", opts_en:["Cerebellum","Thalamus","Hypothalamus","Medulla Oblongata"], opts_hi:["सेरेबेलम","थैलेमस","हाइपोथैलेमस","मेड्युला ऑब्लोंगाटा"], correct:2, correctAns:"Hypothalamus", explanation_en:"The Hypothalamus acts as the body's smart control coordinating center for temperature, hunger, thirst.", explanation_hi:"हाइपोथैलेमस शरीर के तापमान, भूख, प्यास के लिए स्मार्ट नियंत्रण समन्वय केंद्र के रूप में कार्य करता है।", hint_en:"Controls body temperature, hunger, thirst and pituitary gland.", hint_hi:"शरीर का तापमान, भूख, प्यास और पिट्यूटरी ग्रंथि को नियंत्रित करता है।" },
+      { cat:"Science", text_en:"In DNA, the nitrogenous base 'Adenine' always pairs with which of the following?", text_hi:"DNA में, नाइट्रोजनयुक्त क्षार 'एडेनिन' हमेशा निम्नलिखित में से किसके साथ जुड़ता है?", opts_en:["Cytosine","Guanine","Thymine","Uracil"], opts_hi:["साइटोसिन","गुआनीन","थायमीन","यूरैसिल"], correct:2, correctAns:"Thymine", explanation_en:"In DNA, A pairs with T (Thymine) and G pairs with C. Uracil is found only in RNA.", explanation_hi:"DNA में, A, T (थायमीन) के साथ और G, C के साथ जुड़ता है। यूरैसिल केवल RNA में पाया जाता है।", hint_en:"A pairs with T in DNA", hint_hi:"DNA में A, T के साथ जुड़ता है" },
+      { cat:"Geography", text_en:"The 'Strait of Malacca' connects which two water bodies?", text_hi:"'मलक्का जलडमरूमध्य' किन दो जल निकायों को जोड़ता है?", opts_en:["Red Sea and Gulf of Aden","Persian Gulf and Gulf of Oman","Andaman Sea and South China Sea","Mediterranean Sea and Black Sea"], opts_hi:["लाल सागर और अदन की खाड़ी","फारस की खाड़ी और ओमान की खाड़ी","अंडमान सागर और दक्षिण चीन सागर","भूमध्य सागर और काला सागर"], correct:2, correctAns:"Andaman Sea and South China Sea", explanation_en:"One of the world's most important shipping lanes.", explanation_hi:"दुनिया के सबसे महत्वपूर्ण शिपिंग मार्गों में से एक।", hint_en:"Important shipping lane in Southeast Asia", hint_hi:"दक्षिण पूर्व एशिया में महत्वपूर्ण शिपिंग मार्ग" },
+      { cat:"Geography", text_en:"Which of the following is a 'Cold Ocean Current' of the Atlantic Ocean?", text_hi:"निम्नलिखित में से कौन अटलांटिक महासागर की एक 'ठंडी महासागरीय धारा' है?", opts_en:["Gulf Stream","Brazil Current","Benguela Current","Kuroshio Current"], opts_hi:["गल्फ स्ट्रीम","ब्राजील धारा","बेंगुएला धारा","कुरोशियो धारा"], correct:2, correctAns:"Benguela Current", explanation_en:"Benguela is a cold current flowing along the west coast of Africa.", explanation_hi:"बेंगुएला अफ्रीका के पश्चिमी तट के साथ बहने वाली एक ठंडी धारा है।", hint_en:"West coast of Africa", hint_hi:"अफ्रीका का पश्चिमी तट" },
+      { cat:"Environment", text_en:"According to the latest Forest Survey Report (ISFR), which district in Bihar has the highest percentage of forest cover?", text_hi:"नवीनतम वन सर्वेक्षण रिपोर्ट (ISFR) के अनुसार, बिहार के किस जिले में वन आवरण का प्रतिशत सबसे अधिक है?", opts_en:["Kaimur","Jamui","West Champaran","Lakhisarai"], opts_hi:["कैमूर","जमुई","पश्चिम चंपारण","लखीसराय"], correct:0, correctAns:"Kaimur", explanation_en:"Kaimur consistently maintains the highest forest cover (approx 31%+) in Bihar.", explanation_hi:"कैमूर बिहार में लगातार सबसे अधिक वन आवरण (लगभग 31%+) बनाए रखता है।", hint_en:"Approximately 31%+ forest cover", hint_hi:"लगभग 31%+ वन आवरण" },
+      { cat:"Environment", text_en:"The 'Valmiki Tiger Reserve' (VTR) shares its border with which National Park of Nepal?", text_hi:"'वाल्मीकि टाइगर रिजर्व' (VTR) नेपाल के किस राष्ट्रीय उद्यान के साथ अपनी सीमा साझा करता है?", opts_en:["Bardia National Park","Chitwan National Park","Sagarmatha National Park","Parsa National Park"], opts_hi:["बर्दिया नेशनल पार्क","चितवन नेशनल पार्क","सगरमाथा नेशनल पार्क","परसा नेशनल पार्क"], correct:1, correctAns:"Chitwan National Park", explanation_en:"VTR is contiguous with Nepal's Chitwan National Park.", explanation_hi:"VTR नेपाल के चितवन नेशनल पार्क से सटा हुआ है।", hint_en:"Contiguous with Nepal's famous tiger reserve", hint_hi:"नेपाल के प्रसिद्ध टाइगर रिजर्व से सटा हुआ" },
+      { cat:"History", text_en:"Which Jain Tirthankara was born in 'Kundagram' (near Vaishali), Bihar?", text_hi:"किस जैन तीर्थंकर का जन्म बिहार के 'कुंडाग्राम' (वैशाली के पास) में हुआ था?", opts_en:["Rishabhdeva","Parsvanatha","Mahavira","Naminatha"], opts_hi:["ऋषभदेव","पार्श्वनाथ","महावीर","नमिनाथ"], correct:2, correctAns:"Mahavira", explanation_en:"Lord Mahavira (24th Tirthankara) was born in Kundagram in 540 BC.", explanation_hi:"भगवान महावीर (24वें तीर्थंकर) का जन्म 540 ईसा पूर्व में कुंडाग्राम में हुआ था।", hint_en:"24th Tirthankara, born in 540 BC", hint_hi:"24वें तीर्थंकर, 540 ईसा पूर्व में जन्म" },
+      { cat:"History", text_en:"The 'Barabar Caves' in Jehanabad district were constructed during the reign of which dynasty?", text_hi:"जहानाबाद जिले की 'बराबर गुफाएं' किस राजवंश के शासनकाल के दौरान बनाई गई थीं?", opts_en:["Gupta Dynasty","Maurya Dynasty","Pala Dynasty","Shunga Dynasty"], opts_hi:["गुप्त वंश","मौर्य वंश","पाल वंश","शुंग वंश"], correct:1, correctAns:"Maurya Dynasty", explanation_en:"These are the oldest surviving rock-cut caves in India, built during the Mauryan period (Ashoka).", explanation_hi:"ये भारत की सबसे पुरानी जीवित शैलकृत गुफाएं हैं, जो मौर्य काल (अशोक) के दौरान बनाई गई थीं।", hint_en:"Oldest surviving rock-cut caves, Ashoka period", hint_hi:"सबसे पुरानी शैलकृत गुफाएं, अशोक काल" },
+      { cat:"Polity", text_en:"Which Committee recommended the establishment of 'Panchayati Raj' in India?", text_hi:"भारत में 'पंचायती राज' की स्थापना की सिफारिश किस समिति ने की थी?", opts_en:["Balwant Rai Mehta Committee","Ashok Mehta Committee","Sarkaria Commission","L.M. Singhvi Committee"], opts_hi:["बलवंत राय मेहता समिति","अशोक मेहता समिति","सरकारिया आयोग","एल.एम. सिंघवी समिति"], correct:0, correctAns:"Balwant Rai Mehta Committee", explanation_en:"The Balwant Rai Mehta Committee (1957) suggested the 3-tier system.", explanation_hi:"बलवंत राय मेहता समिति (1957) ने त्रि-स्तरीय प्रणाली का सुझाव दिया था।", hint_en:"1957, 3-tier system", hint_hi:"1957, त्रि-स्तरीय प्रणाली" },
+      { cat:"Geography", text_en:"'Ghogha Lake' (Ghogha Beel), an important wetland and bird sanctuary, is located in which district of Bihar?", text_hi:"'घोघा झील' (घोघा बील), एक महत्वपूर्ण आर्द्रभूमि और पक्षी अभयारण्य, बिहार के किस जिले में स्थित है?", opts_en:["Katihar","Purnia","Bhagalpur","Madhepura"], opts_hi:["कटिहार","पूर्णिया","भागलपुर","मधेपुरा"], correct:0, correctAns:"Katihar", explanation_en:"It is located in Katihar and is a prominent oxbow lake.", explanation_hi:"यह कटिहार में स्थित है और एक प्रमुख धनुषाकार झील है।", hint_en:"Prominent oxbow lake", hint_hi:"प्रमुख धनुषाकार झील" },
+      { cat:"Science", text_en:"What is the SI unit of 'Magnetic Flux'?", text_hi:"'चुंबकीय प्रवाह' (Magnetic Flux) की SI इकाई क्या है?", opts_en:["Tesla","Weber","Henry","Pascal"], opts_hi:["टेस्ला","वेबर","हेनरी","पास्कल"], correct:1, correctAns:"Weber", explanation_en:"Tesla is for Magnetic Field; Weber is for Magnetic Flux.", explanation_hi:"टेस्ला चुंबकीय क्षेत्र के लिए; वेबर चुंबकीय प्रवाह के लिए है।", hint_en:"Tesla = Field, Weber = Flux", hint_hi:"टेस्ला = क्षेत्र, वेबर = प्रवाह" },
+      { cat:"History", text_en:"The 'Santhal Rebellion' (1855-56) was led by whom?", text_hi:"संथाल विद्रोह (1855-56) का नेतृत्व किसके द्वारा किया गया था?", opts_en:["Birsa Munda","Sidhu and Kanhu","Jatra Bhagat","Budhu Bhagat"], opts_hi:["बिरसा मुंडा","सिद्धू और कान्हू","जतरा भगत","बुधु भगत"], correct:1, correctAns:"Sidhu and Kanhu", explanation_en:"Sidhu and Kanhu Murmu led the rebellion against the British and Zamindari system.", explanation_hi:"सिद्धू और कान्हू मुर्मू ने अंग्रेजों और जमींदारी प्रथा के खिलाफ विद्रोह का नेतृत्व किया।", hint_en:"Sidhu and Kanhu Murmu", hint_hi:"सिद्धू और कान्हू मुर्मू" },
+      { cat:"History", text_en:"Who is the author of the book 'India Divided'?", text_hi:"'इंडिया डिवाइडेड' पुस्तक के लेखक कौन हैं?", opts_en:["Mahatma Gandhi","Dr. Rajendra Prasad","Jawaharlal Nehru","Maulana Azad"], opts_hi:["महात्मा गांधी","डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू","मौलाना आज़ाद"], correct:1, correctAns:"Dr. Rajendra Prasad", explanation_en:"Dr. Rajendra Prasad, the first President of India (from Bihar), wrote this book.", explanation_hi:"डॉ. राजेंद्र प्रसाद, भारत के प्रथम राष्ट्रपति (बिहार से), ने यह पुस्तक लिखी।", hint_en:"First President of India, from Bihar", hint_hi:"भारत के प्रथम राष्ट्रपति, बिहार से" }
+    ];
+
+    let appState = { userName: localStorage.getItem('bihar_daroga_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 60 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false, currentLang: 'hi' };
+
+    function t(key, q) {
+      if (!q) return '';
+      if (appState.currentLang === 'hi' && q[key+'_hi']) return q[key+'_hi'];
+      return q[key+'_en'] || '';
+    }
+
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * 2; const minScore = -MAX_ATTEMPT * 0.2; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 90) return "🏆 Daroga Champion"; if (score >= 75) return "💪 Excellent"; if (score >= 50) return "⚡ Good Attempt"; return "📉 Need More Practice"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 3600 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 100000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('attemptedCountBadge').innerText = att; document.getElementById('trendMsg').innerHTML = att > 40 ? "🔥 Fast Pace" : "⚡ Improving"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName, currentLang: appState.currentLang }; localStorage.setItem('bihar_daroga_progress', JSON.stringify(save)); }
+    function saveResultToStorage(score, correct, wrong, accuracy) {
+      const results = JSON.parse(localStorage.getItem('bihar_daroga_results') || '[]');
+      results.push({ testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, userName: appState.userName, score, correct, wrong, accuracy, date: new Date().toISOString(), timeUsed: formatTimeSec(3600 - appState.timeLeft) });
+      if (results.length > 20) results.shift();
+      localStorage.setItem('bihar_daroga_results', JSON.stringify(results));
+    }
+    function loadSavedProgress() { const saved = localStorage.getItem('bihar_daroga_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; appState.currentLang = d.currentLang || 'hi'; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); if (appState.reviewMode && appState.answers[i] !== undefined && appState.answers[i] !== QUESTIONS[i].correct) btn.classList.add('pal-wrong-review'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+    function renderCurrentQuestion() {
+      if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return;
+      const q = QUESTIONS[appState.currentIdx];
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = t('text', q).replace(/\n/g, '<br>');
+      document.getElementById('sectionLabel').innerHTML = q.cat;
+      document.getElementById('chapterTagDisplay').innerHTML = `📚 ${q.cat}`;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      const opts = t('opts', q);
+      if (Array.isArray(opts)) {
+        opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { if (Object.keys(appState.answers).length >= MAX_ATTEMPT && appState.answers[appState.currentIdx] === undefined) { showToast(`⚠️ Maximum ${MAX_ATTEMPT} attempts reached!`, "warning"); return; } appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast("✅ Answer Saved", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); });
+      }
+      if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong>📘 Explanation:</strong><br>${t('explanation', q)}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;">🔙 Exit Review</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; document.getElementById('testPanel').classList.add('hidden'); document.getElementById('resultPanel').classList.remove('hidden'); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? "📌 Last Question" : "📌 First Question", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: '💡 Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${t('text', q)}</p><p>🔍 ${t('hint', q) || 'Think conceptually'}</p><p>📚 ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`🎯 Q ${i+1}`,"info"); return; } showToast("🎉 All Attempted!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast("⚠️ No marked questions","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`🏷️ Marked Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'BIHAR_DAROGA_GS_HARD', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'GS' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("🧠 Evaluating..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*2 - wrong*0.2; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); saveResultToStorage(score, correct, wrong, accuracy); localStorage.removeItem('bihar_daroga_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 3600 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header">📊 Bihar Daroga Scorecard (GS Hard)</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3>🏆 Score</h3><span class="result-highlight">${score.toFixed(1)}</span></div><div><h3>✅ Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3>❌ Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3>🎯 Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3>📊 Percentile</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3>📈 Est. Rank</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3>⏱️ Time Used</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3>⚡ Speed</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn">📄 PDF Report</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#1e3a8a;color:white;">📊 Sectional</button><button id="exportFullCsvBtn" class="action-btn">📎 Full CSV</button><button id="exportWrongCsvBtn" class="action-btn">⚠️ Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;">🏆 Leaderboard</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;">🔍 Review Answers</button><button id="newTestBtn" class="action-btn">🔄 New Test</button><button id="prevResultsBtn" class="action-btn" style="background:#6366f1;color:white;">📋 My Results</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("Bihar Daroga GS Report", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score.toFixed(1)}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`Daroga_GS_Report_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>Sectional Analysis</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ✅${cats[k].c} ❌${cats[k].w} ⚪${cats[k].u}</div>`; } Swal.fire({title:'GS Sectional',html:`${html}<button id="closeSecBtn" class="btn-block">Close</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); document.getElementById('prevResultsBtn').onclick=()=>showPreviousResults(); }
+    function showPreviousResults() {
+      const results = JSON.parse(localStorage.getItem('bihar_daroga_results') || '[]');
+      if (results.length === 0) { Swal.fire('No Results', 'Complete a test to see history.', 'info'); return; }
+      let html = '<div style="max-height:400px; overflow-y:auto;"><table style="width:100%; font-size:0.8rem;"><tr><th>Date</th><th>Score</th><th>Accuracy</th></tr>';
+      results.reverse().forEach(r => { html += `<tr><td>${new Date(r.date).toLocaleDateString()}</td><td>${r.score}</td><td>${r.accuracy}%</td></tr>`; });
+      html += '</table></div><button id="closeResBtn" class="btn-block" style="margin-top:10px;">Close</button>';
+      Swal.fire({ title: `📋 Previous Results (${CURRENT_TEST_CODE})`, html, showConfirmButton: false, didRender: () => document.getElementById('closeResBtn').addEventListener('click', () => Swal.close()) });
+    }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","Question","Your Answer","Correct","Status","Topic"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined ? (Array.isArray(t('opts',q)) ? t('opts',q)[ua] : "NA") : "NA"; let status=ua===undefined?"Unattempted":ua===q.correct?"Correct":"Wrong"; if(onlyWrong && status!=="Wrong") continue; rows.push([i+1, t('text',q).replace(/\n/g,' '), uaText, q.correctAns, status, q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_daroga_${appState.userName}.csv`:`full_daroga_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("Leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"Daroga Topper",score:98},{name:"GS Aspirant",score:85}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3>🏆 Bihar Daroga Leaderboard</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"Anonymous"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">Close</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      document.getElementById('langHiBtn').onclick=()=>{ appState.currentLang='hi'; document.getElementById('langHiBtn').classList.add('active-lang'); document.getElementById('langEnBtn').classList.remove('active-lang'); if(appState.testActive || appState.reviewMode) renderCurrentQuestion(); };
+      document.getElementById('langEnBtn').onclick=()=>{ appState.currentLang='en'; document.getElementById('langEnBtn').classList.add('active-lang'); document.getElementById('langHiBtn').classList.remove('active-lang'); if(appState.testActive || appState.reviewMode) renderCurrentQuestion(); };
+      let startX = 0; let swipeThreshold = 50; document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { if (!appState.testActive || appState.reviewMode) return; let dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > swipeThreshold) { if (dx > 0) navigateQuestion(-1); else navigateQuestion(1); } });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast("⚠️ Please enter name/roll no.","warning"); return; } appState.userName=name; localStorage.setItem('bihar_daroga_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=60*60; localStorage.removeItem('bihar_daroga_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("⚠️ Please select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit Exam?", text:"You cannot edit after submission.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("💾 Progress Saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('bihar_daroga_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.currentLang=d.currentLang||'hi'; appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("⚠️ No saved progress","error"); }; document.getElementById('quickStatsBtn').onclick = () => showPreviousResults(); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      document.getElementById('supportUpiLink').onclick = (e) => {
+        e.preventDefault();
+        const upiId = 'testmaster@nyes';
+        const payeeName = 'TestMaster';
+        const transactionNote = 'Support%20Bihar%20Daroga%20Mocks';
+        const intentUri = `intent://pay?pa=${upiId}&pn=${payeeName}&tn=${transactionNote}&am=0&cu=INR#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
+        window.location.href = intentUri;
+      };
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
